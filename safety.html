@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usalama - MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="text-center mb-8 modern-decoration">
+            <h1 class="app-title text-4xl mb-4">KITUO CHA USALAMA</h1>
+            <p class="section-title text-xl mb-2">Usalama wako ni muhimu kwetu 🇰🇪</p>
+        </div>
+
+        <!-- Panic Button -->
+        <div class="modern-card p-8 mb-8 text-center">
+            <div id="panic-button-container" class="mb-6">
+                <button 
+                    id="panic-button" 
+                    onclick="activatePanicButton()"
+                    class="w-48 h-48 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-2xl hover:shadow-red-500/50 transition-all duration-300 hover:scale-105 flex items-center justify-center mx-auto mb-4"
+                >
+                    <div class="text-center">
+                        <i data-feather="alert-triangle" class="w-16 h-16 text-white mb-2"></i>
+                        <p class="text-white font-bold text-xl">DHARURA</p>
+                    </div>
+                </button>
+                <p class="swahili-text text-lg mb-4">Bonyeza kama uko hatarini</p>
+                <p class="subtitle text-sm text-gray-600">
+                    Hii itaambatisha walezi wako na SACCO mara moja
+                </p>
+            </div>
+
+            <!-- Active Alert -->
+            <div id="active-alert" class="hidden">
+                <div class="bg-red-100 border-4 border-red-500 rounded-lg p-6 mb-4 animate-pulse">
+                    <h2 class="section-title text-2xl font-bold text-red-900 mb-2">
+                        ⚠️ ALARM YA DHARURA IMEFUNGWA!
+                    </h2>
+                    <p class="swahili-text text-red-800 mb-4">
+                        Walezi wako na SACCO wamepokea arifa. Polisi pia wamepokea taarifa.
+                    </p>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                        <button onclick="cancelPanic()" class="modern-btn px-6 py-3 bg-green-600 hover:bg-green-700">
+                            <i data-feather="check" class="w-4 h-4 inline mr-2"></i>
+                            Nimesalimika - Zima Alarm
+                        </button>
+                        <button onclick="callEmergency()" class="modern-btn px-6 py-3">
+                            <i data-feather="phone" class="w-4 h-4 inline mr-2"></i>
+                            Piga 999
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- Share Live Status -->
+            <div class="modern-card modern-decoration p-6">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-feather="share-2" class="w-8 h-8 text-blue-600"></i>
+                </div>
+                <h3 class="section-title text-xl font-bold mb-3 text-center">Shiriki Hali ya Safari</h3>
+                <p class="swahili-text text-gray-600 mb-4 text-center">
+                    Washa kufuatilia wakati una safari ili walezi wako wajue uko wapi.
+                </p>
+                <button onclick="toggleLiveSharing()" class="modern-btn w-full py-3" id="sharing-btn">
+                    <i data-feather="radio" class="w-4 h-4 inline mr-2"></i>
+                    <span id="sharing-text">Washa Kufuatilia</span>
+                </button>
+            </div>
+
+            <!-- Emergency Contacts -->
+            <div class="modern-card modern-decoration p-6">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-feather="users" class="w-8 h-8 text-green-600"></i>
+                </div>
+                <h3 class="section-title text-xl font-bold mb-3 text-center">Maraadhi wa Dharura</h3>
+                <div id="emergency-contacts" class="space-y-3 mb-4">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <p class="section-title font-bold">Mama</p>
+                            <p class="swahili-text text-sm text-gray-600">+254 712 345 678</p>
+                        </div>
+                        <button onclick="callContact('+254712345678')" class="modern-btn px-4 py-2">
+                            <i data-feather="phone" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <button onclick="addEmergencyContact()" class="w-full modern-btn py-2">
+                        <i data-feather="plus" class="w-4 h-4 inline mr-2"></i>
+                        Ongeza Mtu wa Dharura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Driver Info -->
+            <div class="modern-card modern-decoration p-6">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-feather="user" class="w-8 h-8 text-purple-600"></i>
+                </div>
+                <h3 class="section-title text-xl font-bold mb-3 text-center">Taarifa za Dereva</h3>
+                <div class="text-center mb-4">
+                    <div class="w-24 h-24 bg-gradient-to-br from-purple-400 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-white text-3xl font-bold">DM</span>
+                    </div>
+                    <p class="section-title font-bold">David Mwangi</p>
+                    <div class="flex items-center justify-center space-x-1 mb-2">
+                        <i data-feather="star" class="w-5 h-5 fill-current text-yellow-500"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current text-yellow-500"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current text-yellow-500"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current text-yellow-500"></i>
+                        <i data-feather="star" class="w-5 h-5 text-yellow-500"></i>
+                        <span class="swahili-text text-sm ml-2">4.2 (234 maoni)</span>
+                    </div>
+                    <p class="subtitle text-sm">Leseni: KB234567</p>
+                    <p class="subtitle text-sm">SAFARICOM: +254 723 456 789</p>
+                </div>
+                <button onclick="callDriver()" class="modern-btn w-full py-3">
+                    <i data-feather="phone" class="w-4 h-4 inline mr-2"></i>
+                    Piga Dereva
+                </button>
+            </div>
+
+            <!-- Report Issues -->
+            <div class="modern-card modern-decoration p-6">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-feather="alert-circle" class="w-8 h-8 text-orange-600"></i>
+                </div>
+                <h3 class="section-title text-xl font-bold mb-3 text-center">Ripoti Tatizo</h3>
+                <p class="swahili-text text-gray-600 mb-4 text-center">
+                    Ripoti tatizo lolote unaloliona kwa usafiri wako.
+                </p>
+                <div class="space-y-2">
+                    <button onclick="reportIssue('delay')" class="modern-btn w-full py-2 text-sm">
+                        Kukawia
+                    </button>
+                    <button onclick="reportIssue('comfort')" class="modern-btn w-full py-2 text-sm">
+                        Starehe
+                    </button>
+                    <button onclick="reportIssue('safety')" class="modern-btn w-full py-2 text-sm">
+                        Usalama
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety Tips -->
+        <div class="modern-card p-6 mb-8">
+            <h2 class="section-title text-2xl font-bold mb-4">Vidokezo vya Usalama</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-start space-x-3">
+                    <i data-feather="check-circle" class="w-6 h-6 text-green-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="section-title font-bold mb-1">Kubali Safari Peleka</p>
+                        <p class="swahili-text text-sm text-gray-600">
+                            Hakikisha kuna mtu anajua unakwenda wapi na matatu gani.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <i data-feather="check-circle" class="w-6 h-6 text-green-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="section-title font-bold mb-1">Fuata Intuition Yako</p>
+                        <p class="swahili-text text-sm text-gray-600">
+                            Ikiwa hujisikii salama, chukua matatu nyingine au piga simu ya dharura.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <i data-feather="check-circle" class="w-6 h-6 text-green-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="section-title font-bold mb-1">Kaa Karibu na Mlango</p>
+                        <p class="swahili-text text-sm text-gray-600">
+                            Chagua kiti karibu na mlango ili uweze kutoka haraka iwapo unahitaji.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <i data-feather="check-circle" class="w-6 h-6 text-green-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="section-title font-bold mb-1">Shiriki Eneo Lako</p>
+                        <p class="swahili-text text-sm text-gray-600">
+                            Tumia kipengele cha kushiriki eneo ili walezi wako wajue uko wapi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <button onclick="window.location.href='tel:999'" class="modern-card p-4 text-center hover:shadow-lg transition">
+                <i data-feather="phone" class="w-8 h-8 text-red-600 mx-auto mb-2"></i>
+                <p class="section-title font-bold text-sm">Polisi</p>
+                <p class="swahili-text text-xs">999</p>
+            </button>
+            <button onclick="window.location.href='tel:911'" class="modern-card p-4 text-center hover:shadow-lg transition">
+                <i data-feather="heart" class="w-8 h-8 text-red-600 mx-auto mb-2"></i>
+                <p class="section-title font-bold text-sm">Huduma ya Dharura</p>
+                <p class="swahili-text text-xs">911</p>
+            </button>
+            <button onclick="window.location.href='tel:1199'" class="modern-card p-4 text-center hover:shadow-lg transition">
+                <i data-feather="phone-call" class="w-8 h-8 text-blue-600 mx-auto mb-2"></i>
+                <p class="section-title font-bold text-sm">Namba ya Dharura</p>
+                <p class="swahili-text text-xs">1199</p>
+            </button>
+            <button onclick="window.location.href='tracking.html'" class="modern-card p-4 text-center hover:shadow-lg transition">
+                <i data-feather="navigation" class="w-8 h-8 text-green-600 mx-auto mb-2"></i>
+                <p class="section-title font-bold text-sm">Fuatilia</p>
+                <p class="swahili-text text-xs">Safari Yako</p>
+            </button>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="js/safety.js"></script>
+    <script>
+        feather.replace();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('custom-navbar');
+            if (navbar) {
+                navbar.updateAuthState();
+            }
+        });
+    </script>
+</body>
+</html>

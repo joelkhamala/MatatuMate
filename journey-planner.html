@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mpango wa Safari - MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="text-center mb-8 modern-decoration">
+            <h1 class="app-title text-4xl mb-4">MPANGO WA SAFARI</h1>
+            <p class="section-title text-xl mb-2">Panga safari yako kwa urahisi 🇰🇪</p>
+            <p class="swahili-text text-lg">Tumia njia za matatu mbalimbali kufika mahali unapotaka</p>
+        </div>
+
+        <!-- Search Form -->
+        <div class="modern-card p-8 mb-8">
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="flex-1 w-full">
+                    <label class="block section-title text-lg font-bold mb-3">Kutoka</label>
+                    <select id="from-location" class="modern-input w-full px-6 py-4 text-lg">
+                        <option>Chagua mahali pa kuanzia</option>
+                        <option>Nairobi CBD</option>
+                        <option>Westlands</option>
+                        <option>Eastleigh</option>
+                        <option>Kangemi</option>
+                        <option>Kasarani</option>
+                        <option>Kikuyu</option>
+                        <option>Thika</option>
+                        <option>Kiambu</option>
+                        <option>Rongai</option>
+                        <option>Machakos</option>
+                    </select>
+                </div>
+                <button onclick="swapLocations()" class="modern-btn p-4 rounded-full text-2xl" id="swap-btn">
+                    <i data-feather="refresh-cw"></i>
+                </button>
+                <div class="flex-1 w-full">
+                    <label class="block section-title text-lg font-bold mb-3">Kwenda</label>
+                    <select id="to-location" class="modern-input w-full px-6 py-4 text-lg">
+                        <option>Chagua mahali pa kuelekea</option>
+                        <option>Nairobi CBD</option>
+                        <option>Westlands</option>
+                        <option>Eastleigh</option>
+                        <option>Kangemi</option>
+                        <option>Kasarani</option>
+                        <option>Kikuyu</option>
+                        <option>Thika</option>
+                        <option>Kiambu</option>
+                        <option>Rongai</option>
+                        <option>Machakos</option>
+                    </select>
+                </div>
+                <button onclick="planJourney()" class="modern-btn px-8 py-4 text-xl">
+                    Tafuta Njia 🔍
+                </button>
+            </div>
+        </div>
+
+        <!-- Journey Results -->
+        <div id="journey-results" class="space-y-4 mb-8">
+            <!-- Results will be populated by JavaScript -->
+        </div>
+
+        <!-- Example Results (shown when page loads) -->
+        <div id="example-results" class="space-y-4">
+            <div class="modern-card p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <div class="flex items-center mb-2">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3">1</span>
+                            <h3 class="section-title text-xl font-bold">Njia ya Haraka</h3>
+                            <span class="ml-3 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">Iliyopendekezwa</span>
+                        </div>
+                        <p class="swahili-text text-gray-600">Njia moja ya kuweni</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="section-title text-2xl font-bold text-green-600">45 min</p>
+                        <p class="swahili-text text-sm text-gray-600">KSh 150</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Step 1 -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">🚶</div>
+                            <div class="w-1 h-8 bg-gray-300 mt-2"></div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="section-title font-bold">Tembea kwa Kikuyu Stage</p>
+                            <p class="swahili-text text-sm text-gray-600">5 dakika ya kutembea (400m)</p>
+                            <div class="mt-2 flex items-center text-blue-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-1"></i>
+                                <span class="text-sm">Kutoka: Nairobi CBD</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="swahili-text text-xs text-gray-500">08:30 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">🚌</div>
+                            <div class="w-1 h-8 bg-gray-300 mt-2"></div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="section-title font-bold">Panda Matatu KBS 123A</p>
+                            <p class="swahili-text text-sm text-gray-600">CBD - Kikuyu Route</p>
+                            <div class="mt-2 flex items-center text-green-600">
+                                <i data-feather="clock" class="w-4 h-4 mr-1"></i>
+                                <span class="text-sm">35 dakika</span>
+                            </div>
+                            <div class="mt-1 flex items-center text-gray-600">
+                                <i data-feather="dollar-sign" class="w-4 h-4 mr-1"></i>
+                                <span class="text-sm">KSh 150</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="swahili-text text-xs text-gray-500">08:35 AM</p>
+                            <p class="swahili-text text-xs text-gray-500">→</p>
+                            <p class="swahili-text text-xs text-gray-500">09:10 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold">🚶</div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="section-title font-bold">Tembea kwa Makao Yako</p>
+                            <p class="swahili-text text-sm text-gray-600">5 dakika ya kutembea (300m)</p>
+                            <div class="mt-2 flex items-center text-purple-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-1"></i>
+                                <span class="text-sm">Kwenda: Kikuyu Town</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="swahili-text text-xs text-gray-500">09:15 AM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-200 flex justify-between items-center">
+                    <button onclick="bookJourney('direct')" class="modern-btn px-6 py-3">
+                        Chagua Njia Hii
+                    </button>
+                    <div class="flex items-center space-x-6">
+                        <div class="text-center">
+                            <p class="swahili-text text-xs text-gray-500">Jumla ya Muda</p>
+                            <p class="section-title font-bold">45 min</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="swahili-text text-xs text-gray-500">Jumla ya Gharama</p>
+                            <p class="section-title font-bold text-green-600">KSh 150</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-leg Journey Example -->
+            <div class="modern-card p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <div class="flex items-center mb-2">
+                            <span class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3">2</span>
+                            <h3 class="section-title text-xl font-bold">Njia ya Chaguzi</h3>
+                            <span class="ml-3 bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-bold">Njia Mbili</span>
+                        </div>
+                        <p class="swahili-text text-gray-600">Njia ya matatu mbili</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="section-title text-2xl font-bold">60 min</p>
+                        <p class="swahili-text text-sm text-gray-600">KSh 250</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Walking -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">🚶</div>
+                            <div class="w-1 h-8 bg-gray-300 mt-2"></div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="section-title font-bold">Tembea kwa Kangemi Stage</p>
+                            <p class="swahili-text text-sm text-gray-600">8 dakika ya kutembea</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="swahili-text text-xs text-gray-500">08:30 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Matatu 1 -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">🚌</div>
+                            <div class="w-1 h-8 bg-gray-300 mt-2"></div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="section-title font-bold">Panda Matatu - Kangemi → Kasarani</p>
+                            <p class="swahili-text text-sm text-gray-600">KSh 100 | 25 dakika</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="swahili-text text-xs text-gray-500">08:38 AM</p>
+                            <p class="swahili-text text-xs text-gray-500">→</p>
+                            <p class="swahili-text text-xs text-gray-500">09:03 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Transfer -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center text-white font-bold">🔄</div>
+                            <div class="w-1 h-8 bg-gray-300 mt-2"></div>
+                        </div>
+                        <div class="flex-1 bg-yellow-50 p-3 rounded-lg">
+                            <p class="section-title font-bold">Badilisha Matatu - Kasarani</p>
+                            <p class="swahili-text text-sm text-gray-600">Kusubiri dakika 5</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="swahili-text text-xs text-gray-500">09:03 AM</p>
+                            <p class="swahili-text text-xs text-gray-500">→</p>
+                            <p class="swahili-text text-xs text-gray-500">09:08 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Matatu 2 -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">🚌</div>
+                            <div class="w-1 h-8 bg-gray-300 mt-2"></div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="section-title font-bold">Panda Matatu - Kasarani → Kikuyu</p>
+                            <p class="swahili-text text-sm text-gray-600">KSh 150 | 20 dakika</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="swahili-text text-xs text-gray-500">09:08 AM</p>
+                            <p class="swahili-text text-xs text-gray-500">→</p>
+                            <p class="swahili-text text-xs text-gray-500">09:28 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Walking -->
+                    <div class="flex items-start space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold">🚶</div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="section-title font-bold">Tembea kwa Makao</p>
+                            <p class="swahili-text text-sm text-gray-600">7 dakika ya kutembea</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="swahili-text text-xs text-gray-500">09:35 AM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-200 flex justify-between items-center">
+                    <button onclick="bookJourney('multi-leg')" class="modern-btn px-6 py-3">
+                        Chagua Njia Hii
+                    </button>
+                    <div class="flex items-center space-x-6">
+                        <div class="text-center">
+                            <p class="swahili-text text-xs text-gray-500">Jumla ya Muda</p>
+                            <p class="section-title font-bold">65 min</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="swahili-text text-xs text-gray-500">Jumla ya Gharama</p>
+                            <p class="section-title font-bold text-green-600">KSh 250</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="modern-card p-6">
+            <h2 class="section-title text-xl font-bold mb-4">Vidokezo vya Kupanga Safari</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-start space-x-3">
+                    <i data-feather="lightbulb" class="w-5 h-5 text-yellow-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="section-title font-bold mb-1">Chagua Njia ya Haraka</p>
+                        <p class="swahili-text text-sm text-gray-600">
+                            Njia ya haraka haimaanishi kutumia matatu moja. Wakati mwingine njia za matatu mbili 
+                            zinaweza kuwa haraka zaidi.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <i data-feather="dollar-sign" class="w-5 h-5 text-green-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="section-title font-bold mb-1">Panga Gharama</p>
+                        <p class="swahili-text text-sm text-gray-600">
+                            Tazama gharama za jumla kabla ya kuchagua njia. Kuna njia zenye bei nafuu 
+                            lakini zina muda mrefu zaidi.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <i data-feather="clock" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="section-title font-bold mb-1">Panga Muda</p>
+                        <p class="swahili-text text-sm text-gray-600">
+                            Wakati wa badilisha matatu, acha muda wa kutosha. Wakati wa rush hour, 
+                            matatu zinaweza kuchelewa.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <i data-feather="map" class="w-5 h-5 text-purple-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="section-title font-bold mb-1">Jua Maeneo ya Kubadilisha</p>
+                        <p class="swahili-text text-sm text-gray-600">
+                            Hakikisha unajua eneo la kubadilisha matatu. Maeneo ya makutano ya njia 
+                            ni sehemu bora za kubadilisha.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="js/journey-planner.js"></script>
+    <script>
+        feather.replace();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('custom-navbar');
+            if (navbar) {
+                navbar.updateAuthState();
+            }
+        });
+
+        function swapLocations() {
+            const from = document.getElementById('from-location');
+            const to = document.getElementById('to-location');
+            const temp = from.value;
+            from.value = to.value;
+            to.value = temp;
+        }
+
+        function planJourney() {
+            const from = document.getElementById('from-location').value;
+            const to = document.getElementById('to-location').value;
+            
+            if (!from || !to || from === to) {
+                alert('Tafadhali chagua maeneo mawili tofauti');
+                return;
+            }
+
+            if (typeof JourneyPlanner !== 'undefined') {
+                window.journeyPlanner = new JourneyPlanner();
+                window.journeyPlanner.searchJourney(from, to);
+            }
+        }
+
+        function bookJourney(type) {
+            alert(`Utaendelea na kuhifadhi safari ya ${type === 'direct' ? 'njia moja' : 'njia mbili'}`);
+            // In real app, redirect to booking page with journey details
+        }
+    </script>
+</body>
+</html>

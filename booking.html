@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Seat | MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">Book Your Seat</h1>
+                <p class="text-gray-600">Nairobi CBD to Kikuyu • 08:30 AM • KBS 123A</p>
+            </div>
+            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition flex items-center gap-2" id="back-btn">
+                <i data-feather="arrow-left" class="w-4 h-4"></i>
+                Back to Matatus
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Seat Selection</h2>
+                    <div class="relative pb-8">
+                        <!-- Driver's seat icon -->
+                        <div class="absolute left-1/2 transform -translate-x-1/2 -top-4 text-center">
+                            <i data-feather="steering-wheel" class="text-gray-500 w-6 h-6 mx-auto"></i>
+                            <p class="text-xs text-gray-500 mt-1">Driver</p>
+                        </div>
+                        
+                        <!-- Seat grid -->
+                        <div class="grid grid-cols-4 gap-4 mt-8">
+                            <!-- First row -->
+                            <div class="col-span-4 grid grid-cols-4 gap-4">
+                                <!-- Empty space for alignment -->
+                                <div></div>
+                                <button class="seat bg-blue-100 text-blue-800" data-seat="1A">1A</button>
+                                <button class="seat bg-blue-100 text-blue-800" data-seat="1B">1B</button>
+                                <div></div>
+                            </div>
+                            
+                            <!-- Second row -->
+                            <div class="col-span-4 grid grid-cols-4 gap-4">
+                                <button class="seat bg-green-100 text-green-800" data-seat="2A">2A</button>
+                                <button class="seat bg-green-100 text-green-800" data-seat="2B">2B</button>
+                                <button class="seat bg-green-100 text-green-800" data-seat="2C">2C</button>
+                                <button class="seat bg-green-100 text-green-800" data-seat="2D">2D</button>
+                            </div>
+                            
+                            <!-- More rows would be added here -->
+                            
+                            <!-- Last row (example) -->
+                            <div class="col-span-4 grid grid-cols-4 gap-4">
+                                <button class="seat bg-red-100 text-red-800" data-seat="14A">14A</button>
+                                <button class="seat bg-gray-200 text-gray-500" disabled data-seat="14B">Booked</button>
+                                <button class="seat bg-green-100 text-green-800" data-seat="14C">14C</button>
+                                <button class="seat bg-gray-200 text-gray-500" disabled data-seat="14D">Booked</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Legend -->
+                        <div class="flex justify-center gap-6 mt-8">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded-sm bg-green-100"></div>
+                                <span class="text-sm text-gray-600">Available</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded-sm bg-blue-100"></div>
+                                <span class="text-sm text-gray-600">Premium</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded-sm bg-red-100"></div>
+                                <span class="text-sm text-gray-600">Women Only</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded-sm bg-gray-200"></div>
+                                <span class="text-sm text-gray-600">Booked</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Passenger Details</h2>
+                    <form class="space-y-4" id="passenger-form">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Full Name</label>
+                            <input type="text" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" id="full-name">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="+254..." id="phone-number">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Email (Optional)</label>
+                            <input type="email" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" id="email-address">
+                        </div>
+                        <div class="pt-4">
+                            <button type="submit" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition font-medium" id="confirm-booking-btn">
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-md p-6 sticky top-4">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Booking Summary</h2>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Route:</span>
+                            <span class="font-medium" id="route-display">Nairobi CBD - Kikuyu</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Matatu:</span>
+                            <span class="font-medium" id="matatu-display">KBS 123A</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Departure:</span>
+                            <span class="font-medium" id="departure-display">08:30 AM, 15 Jun 2023</span>
+                        </div>
+                        <div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Selected Seats:</span>
+                                <span class="font-medium" id="selected-seat-display">None</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Seat Count:</span>
+                                <span class="font-medium" id="seats-count-display">0</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-200 my-3 pt-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Fare (per seat):</span>
+                                <span class="font-medium" id="fare-amount">KSh 150</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Booking Fee:</span>
+                                <span class="font-medium" id="booking-fee">KSh 20</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-200 my-3 pt-3 font-bold text-lg flex justify-between">
+                            <span>Total:</span>
+                            <span id="total-amount">KSh 170</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div id="payment-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
+            <div class="bg-white rounded-xl shadow-lg w-full max-w-md p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">Complete Payment</h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700">✕</button>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Amount to pay:</span>
+                        <span class="font-semibold" id="modal-amount">KSh 0</span>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Payment Method</label>
+                        <select id="payment-method" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="mpesa">M-Pesa</option>
+                            <option value="card">Debit/Credit Card</option>
+                        </select>
+                    </div>
+                    <button id="pay-now" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">Pay Now</button>
+                    <p id="payment-status" class="text-sm text-gray-600"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        
+        // Utilities
+        function getQueryParam(name, defaultValue = '') {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name) || defaultValue;
+        }
+        function formatCurrency(amount) {
+            return `KSh ${amount}`;
+        }
+        function getScopedKey(matatuId, dateStr) {
+            return `matatumate_bookings_${matatuId}_${dateStr}`;
+        }
+        
+        // Seat selection and booking state
+        document.addEventListener('DOMContentLoaded', () => {
+            const seats = document.querySelectorAll('.seat:not([disabled])');
+            const selectedSeatDisplay = document.getElementById('selected-seat-display');
+            const seatsCountDisplay = document.getElementById('seats-count-display');
+            const fareAmountEl = document.getElementById('fare-amount');
+            const bookingFeeEl = document.getElementById('booking-fee');
+            const totalAmountEl = document.getElementById('total-amount');
+            const backBtn = document.getElementById('back-btn');
+            const passengerForm = document.getElementById('passenger-form');
+            const fullNameInput = document.getElementById('full-name');
+            const phoneInput = document.getElementById('phone-number');
+            const emailInput = document.getElementById('email-address');
+            
+            // Summary context (from URL or defaults)
+            const route = getQueryParam('route', 'Nairobi CBD - Kikuyu');
+            const matatu = getQueryParam('matatu', 'KBS 123A');
+            const time = getQueryParam('time', '08:30 AM');
+            const date = getQueryParam('date', '15 Jun 2023');
+            const farePerSeat = parseInt(getQueryParam('fare', '150'), 10);
+            const bookingFee = 20;
+
+            document.getElementById('route-display').textContent = route;
+            document.getElementById('matatu-display').textContent = matatu;
+            document.getElementById('departure-display').textContent = `${time}, ${date}`;
+            fareAmountEl.textContent = formatCurrency(farePerSeat);
+            bookingFeeEl.textContent = formatCurrency(bookingFee);
+
+            const selectedSeats = new Set();
+
+            function updateSummary() {
+                const seatsArray = Array.from(selectedSeats).sort();
+                selectedSeatDisplay.textContent = seatsArray.length ? seatsArray.join(', ') : 'None';
+                seatsCountDisplay.textContent = String(seatsArray.length);
+                const total = seatsArray.length * farePerSeat + (seatsArray.length ? bookingFee : 0);
+                totalAmountEl.textContent = formatCurrency(total);
+                return total;
+            }
+
+            function toggleSeat(button) {
+                const seatId = button.getAttribute('data-seat');
+                if (selectedSeats.has(seatId)) {
+                    selectedSeats.delete(seatId);
+                    button.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-500', 'text-white');
+                } else {
+                    selectedSeats.add(seatId);
+                    button.classList.add('ring-2', 'ring-blue-500', 'bg-blue-500', 'text-white');
+                }
+                updateSummary();
+            }
+
+            seats.forEach(seat => {
+                seat.addEventListener('click', () => toggleSeat(seat));
+            });
+
+            // Initialize already reserved seats for this matatu and date
+            const storageKey = getScopedKey(matatu, date);
+            const reserved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            reserved.forEach(seatId => {
+                const btn = document.querySelector(`.seat[data-seat="${seatId}"]`);
+                if (btn) {
+                    btn.textContent = 'Booked';
+                    btn.classList.remove('bg-green-100', 'bg-blue-100', 'text-green-800', 'text-blue-800');
+                    btn.classList.add('bg-gray-200', 'text-gray-500');
+                    btn.setAttribute('disabled', '');
+                }
+            });
+
+            // Payment modal handling
+            const paymentModal = document.getElementById('payment-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            const payNowBtn = document.getElementById('pay-now');
+            const modalAmount = document.getElementById('modal-amount');
+            const paymentStatus = document.getElementById('payment-status');
+            
+            function openModal() {
+                modalAmount.textContent = totalAmountEl.textContent;
+                paymentStatus.textContent = '';
+                paymentModal.classList.remove('hidden');
+                paymentModal.classList.add('flex');
+            }
+            function closeModal() {
+                paymentModal.classList.add('hidden');
+                paymentModal.classList.remove('flex');
+            }
+
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    closeModal();
+                });
+            }
+
+            if (backBtn) {
+                backBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = './index.html';
+                });
+            }
+
+            // Intercept form submit to trigger payment
+            passengerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (selectedSeats.size === 0) {
+                    alert('Please select at least one seat.');
+                    return;
+                }
+                if (!fullNameInput.value.trim() || !phoneInput.value.trim()) {
+                    alert('Please provide your full name and phone number.');
+                    return;
+                }
+                openModal();
+            });
+
+            // Simulate payment and reserve seats
+            payNowBtn.addEventListener('click', async () => {
+                payNowBtn.setAttribute('disabled', '');
+                paymentStatus.textContent = 'Processing payment...';
+                const amountText = totalAmountEl.textContent.replace('KSh','').trim();
+                const amount = parseInt(amountText.replace(/\D/g, ''), 10) || 0;
+                const method = (document.getElementById('payment-method') || { value: 'mpesa' }).value;
+                let paymentRef = '';
+                try {
+                    if (window.MatatuMate && window.MatatuMate.simulatePayment) {
+                        const res = await window.MatatuMate.simulatePayment(amount, method);
+                        if (!res.success) throw new Error('Payment failed');
+                        paymentRef = res.reference || '';
+                    } else {
+                        await new Promise(r => setTimeout(r, 1200));
+                        paymentRef = `PAY-${Date.now()}`;
+                    }
+                } catch (e) {
+                    paymentStatus.textContent = 'Payment failed. Please try again.';
+                    payNowBtn.removeAttribute('disabled');
+                    return;
+                }
+                paymentStatus.textContent = 'Payment successful. Reserving seats...';
+                await new Promise(r => setTimeout(r, 400));
+
+                const seatsToReserve = Array.from(selectedSeats);
+                const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                const updated = Array.from(new Set(existing.concat(seatsToReserve)));
+                localStorage.setItem(storageKey, JSON.stringify(updated));
+
+                // Disable reserved seats in UI
+                seatsToReserve.forEach(seatId => {
+                    const btn = document.querySelector(`.seat[data-seat="${seatId}"]`);
+                    if (btn) {
+                        btn.textContent = 'Booked';
+                        btn.classList.remove('bg-green-100', 'bg-blue-100', 'text-green-800', 'text-blue-800', 'ring-2', 'ring-blue-500', 'bg-blue-500', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-gray-500');
+                        btn.setAttribute('disabled', '');
+                    }
+                });
+
+                // Save booking record
+                const record = {
+                    id: `${matatu}-${date}-${Date.now()}`,
+                    route,
+                    matatu,
+                    time,
+                    date,
+                    farePerSeat,
+                    bookingFee,
+                    seats: seatsToReserve,
+                    passenger: {
+                        name: fullNameInput.value.trim(),
+                        phone: phoneInput.value.trim(),
+                        email: emailInput.value.trim()
+                    },
+                    payment: { amount, method, reference: paymentRef, at: new Date().toISOString() }
+                };
+                if (window.MatatuMate && window.MatatuMate.saveBookingRecord) {
+                    window.MatatuMate.saveBookingRecord(record);
+                } else {
+                    const all = JSON.parse(localStorage.getItem('matatumate_bookings') || '[]');
+                    all.push(record);
+                    localStorage.setItem('matatumate_bookings', JSON.stringify(all));
+                }
+
+                // Clear selection state
+                selectedSeats.clear();
+                updateSummary();
+                payNowBtn.removeAttribute('disabled');
+                closeModal();
+                // Redirect to receipt
+                window.location.href = `./receipt.html?id=${encodeURIComponent(record.id)}`;
+            });
+
+            // Initialize totals
+            updateSummary();
+        });
+    </script>
+</body>
+</html>

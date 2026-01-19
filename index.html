@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatatuMate - Chukua Kitamu! 🚌</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="text-center mb-12 modern-decoration">
+            <h1 class="app-title text-6xl mb-4">MATATU MATE</h1>
+            <p class="section-title text-2xl mb-2">Chukua Kitamu! 🚌</p>
+            <p class="swahili-text text-xl">Panga kiti chako mapema na safari salama</p>
+            <div class="mt-4 flex justify-center gap-4">
+                <span class="kenya-red text-2xl">🇰🇪</span>
+                <span class="kenya-green text-2xl">🚌</span>
+                <span class="kenya-black text-2xl">💨</span>
+            </div>
+        </div>
+
+        <div class="modern-card p-8 mb-8">
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="flex-1 w-full">
+                    <label class="block section-title text-lg font-bold mb-3">Kutoka (From) 📍</label>
+                    <select class="modern-input w-full px-6 py-4 text-lg">
+                        <option>Nairobi CBD - Mjini</option>
+                        <option>Westlands - Westie</option>
+                        <option>Kikuyu - Kikuyu Town</option>
+                        <option>Thika - Thika Town</option>
+                        <option>Kangemi - Kangemi</option>
+                        <option>Kasarani - Kasarani</option>
+                        <option>Eastleigh - Eastie</option>
+                        <option>Rongai - Rongai</option>
+                    </select>
+                </div>
+                <button class="modern-btn p-4 rounded-full text-2xl" id="swap-btn">
+                    <i data-feather="refresh-cw"></i>
+                </button>
+                <div class="flex-1 w-full">
+                    <label class="block section-title text-lg font-bold mb-3">Kwenda (To) 🎯</label>
+                    <select class="modern-input w-full px-6 py-4 text-lg">
+                        <option>Kikuyu - Kikuyu Town</option>
+                        <option>Westlands - Westie</option>
+                        <option>Thika - Thika Town</option>
+                        <option>Nairobi CBD - Mjini</option>
+                        <option>Kangemi - Kangemi</option>
+                        <option>Kasarani - Kasarani</option>
+                        <option>Eastleigh - Eastie</option>
+                        <option>Rongai - Rongai</option>
+                    </select>
+                </div>
+                <div class="flex-1 w-full">
+                    <label class="block section-title text-lg font-bold mb-3">Tarehe (Date) 📅</label>
+                    <input type="date" class="modern-input w-full px-6 py-4 text-lg">
+                </div>
+                <button class="modern-btn px-8 py-4 text-xl mt-6 md:mt-0" id="search-btn">
+                    Tafuta Matatu 🔍
+                </button>
+            </div>
+        </div>
+
+        <h2 class="section-title text-4xl font-bold mb-8 text-center">Matatu Zinazopatikana 🚌</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="modern-card modern-decoration">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="section-title text-2xl font-bold kenya-red">KBS 123A</h3>
+                        <span class="kenya-green bg-green-100 px-3 py-2 rounded-full text-sm font-bold">14 Viti Vimebaki</span>
+                    </div>
+                    <p class="swahili-text text-lg mt-2">Njia: Nairobi CBD - Kikuyu</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="kenya-red">🚌</span>
+                        <span class="kenya-green">💨</span>
+                        <span class="kenya-black">⚡</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-yellow-500 mb-4">
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5"></i>
+                        <span class="subtitle text-sm">(24 maoni)</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="subtitle text-sm font-bold">Kutoka</p>
+                            <p class="section-title text-xl font-bold kenya-red">08:30 AM</p>
+                        </div>
+                        <div>
+                            <p class="subtitle text-sm font-bold">Bei</p>
+                            <p class="section-title text-xl font-bold kenya-green">KSh 150</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-6 py-4 flex justify-end border-t border-gray-200">
+                    <button class="modern-btn px-6 py-3 text-lg" id="view-seats-btn">
+                        Chagua Kiti 🪑
+                    </button>
+                </div>
+            </div>
+
+            <!-- More matatu cards -->
+            <div class="modern-card modern-decoration">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="section-title text-2xl font-bold kenya-red">CITAM 456B</h3>
+                        <span class="kenya-green bg-green-100 px-3 py-2 rounded-full text-sm font-bold">8 Viti Vimebaki</span>
+                    </div>
+                    <p class="swahili-text text-lg mt-2">Njia: Westlands - Thika</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="kenya-red">🚌</span>
+                        <span class="kenya-green">💨</span>
+                        <span class="kenya-black">⚡</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-yellow-500 mb-4">
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <span class="subtitle text-sm">(31 maoni)</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="subtitle text-sm font-bold">Kutoka</p>
+                            <p class="section-title text-xl font-bold kenya-red">09:15 AM</p>
+                        </div>
+                        <div>
+                            <p class="subtitle text-sm font-bold">Bei</p>
+                            <p class="section-title text-xl font-bold kenya-green">KSh 200</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-6 py-4 flex justify-end border-t border-gray-200">
+                    <button class="modern-btn px-6 py-3 text-lg">
+                        Chagua Kiti 🪑
+                    </button>
+                </div>
+            </div>
+
+            <div class="modern-card modern-decoration">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="section-title text-2xl font-bold kenya-red">MASH 789C</h3>
+                        <span class="kenya-green bg-green-100 px-3 py-2 rounded-full text-sm font-bold">22 Viti Vimebaki</span>
+                    </div>
+                    <p class="swahili-text text-lg mt-2">Njia: Eastleigh - Rongai</p>
+                    <div class="mt-2 flex gap-2">
+                        <span class="kenya-red">🚌</span>
+                        <span class="kenya-green">💨</span>
+                        <span class="kenya-black">⚡</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-yellow-500 mb-4">
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                        <i data-feather="star" class="w-5 h-5"></i>
+                        <i data-feather="star" class="w-5 h-5"></i>
+                        <span class="subtitle text-sm">(18 maoni)</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="subtitle text-sm font-bold">Kutoka</p>
+                            <p class="section-title text-xl font-bold kenya-red">10:00 AM</p>
+                        </div>
+                        <div>
+                            <p class="subtitle text-sm font-bold">Bei</p>
+                            <p class="section-title text-xl font-bold kenya-green">KSh 120</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-6 py-4 flex justify-end border-t border-gray-200">
+                    <button class="modern-btn px-6 py-3 text-lg">
+                        Chagua Kiti 🪑
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        VANTA.NET({
+            el: "body",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x3a86ff,
+            backgroundColor: 0xf8fafc,
+            points: 10.00,
+            maxDistance: 24.00,
+            spacing: 19.00
+        });
+
+        // Page interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            const selects = document.querySelectorAll('main select');
+            const fromSelect = selects[0];
+            const toSelect = selects[1];
+            const swapBtn = document.getElementById('swap-btn');
+            const viewSeatsBtn = document.getElementById('view-seats-btn');
+            const searchBtn = document.getElementById('search-btn');
+
+            if (swapBtn && fromSelect && toSelect) {
+                swapBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tmp = fromSelect.value;
+                    fromSelect.value = toSelect.value;
+                    toSelect.value = tmp;
+                });
+            }
+
+            if (viewSeatsBtn) {
+                viewSeatsBtn.addEventListener('click', () => {
+                    const from = fromSelect?.value || 'Nairobi CBD';
+                    const to = toSelect?.value || 'Kikuyu';
+                    const dateInput = document.querySelector('input[type="date"]');
+                    const dateVal = dateInput && dateInput.value ? new Date(dateInput.value).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '15 Jun 2023';
+                    const params = new URLSearchParams({
+                        route: `${from} - ${to}`,
+                        matatu: 'KBS 123A',
+                        time: '08:30 AM',
+                        date: dateVal,
+                        fare: '150'
+                    });
+                    window.location.href = `./booking.html?${params.toString()}`;
+                });
+            }
+
+            if (searchBtn) {
+                searchBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const from = fromSelect?.value || 'Nairobi CBD';
+                    const to = toSelect?.value || 'Kikuyu';
+                    const dateInput = document.querySelector('input[type="date"]');
+                    const dateVal = dateInput && dateInput.value ? new Date(dateInput.value).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '15 Jun 2023';
+                    const params = new URLSearchParams({
+                        route: `${from} - ${to}`,
+                        matatu: 'KBS 123A',
+                        time: '08:30 AM',
+                        date: dateVal,
+                        fare: '150'
+                    });
+                    window.location.href = `./booking.html?${params.toString()}`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

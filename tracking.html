@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ufuatiliaji - MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="text-center mb-8 modern-decoration">
+            <h1 class="app-title text-4xl mb-4">UFUATILIAJI WA WAKATI HALISI</h1>
+            <p class="section-title text-xl mb-2">Fuatilia matatu yako kila sekunde 🇰🇪</p>
+        </div>
+
+        <!-- Booking Info Card -->
+        <div class="modern-card p-6 mb-6" id="booking-info">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <p class="subtitle text-sm mb-2">Matatu</p>
+                    <p class="section-title text-xl font-bold kenya-red" id="matatu-number">KBS 123A</p>
+                </div>
+                <div>
+                    <p class="subtitle text-sm mb-2">Njia</p>
+                    <p class="section-title text-lg" id="route">Nairobi CBD - Kikuyu</p>
+                </div>
+                <div>
+                    <p class="subtitle text-sm mb-2">Muda wa Kuondoka</p>
+                    <p class="section-title text-lg" id="departure-time">08:30 AM</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="modern-card p-6 mb-6">
+            <h2 class="section-title text-2xl font-bold mb-4">Ramani ya Safari</h2>
+            <div id="map-container" class="bg-gray-100 rounded-lg h-96 relative overflow-hidden">
+                <!-- Simulated Map -->
+                <canvas id="map-canvas" class="w-full h-full"></canvas>
+                
+                <!-- Map Controls -->
+                <div class="absolute top-4 right-4 space-y-2">
+                    <button class="modern-btn px-4 py-2 text-sm" onclick="centerMap()">
+                        <i data-feather="crosshair" class="w-4 h-4 inline mr-1"></i>
+                        Eneo Lako
+                    </button>
+                </div>
+
+                <!-- Vehicle Indicator -->
+                <div id="vehicle-marker" class="absolute transition-all duration-1000">
+                    <div class="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg border-2 border-white">
+                        <i data-feather="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div class="bg-blue-600 text-white px-2 py-1 rounded text-xs mt-1">
+                        Matatu Yako
+                    </div>
+                </div>
+
+                <!-- Route Path -->
+                <svg id="route-path" class="absolute inset-0 pointer-events-none"></svg>
+            </div>
+        </div>
+
+        <!-- Real-time Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <!-- ETA -->
+            <div class="modern-card modern-decoration p-6 text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-feather="clock" class="w-8 h-8 text-blue-600"></i>
+                </div>
+                <p class="subtitle text-sm mb-2">Kufika Kutoka Sasa</p>
+                <p class="section-title text-3xl font-bold kenya-green" id="eta">12 min</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Husasisha kila sekunde</p>
+            </div>
+
+            <!-- Distance -->
+            <div class="modern-card modern-decoration p-6 text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-feather="navigation" class="w-8 h-8 text-green-600"></i>
+                </div>
+                <p class="subtitle text-sm mb-2">Umbali</p>
+                <p class="section-title text-3xl font-bold kenya-green" id="distance">3.2 km</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Kutoka eneo lako</p>
+            </div>
+
+            <!-- Speed -->
+            <div class="modern-card modern-decoration p-6 text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-feather="activity" class="w-8 h-8 text-purple-600"></i>
+                </div>
+                <p class="subtitle text-sm mb-2">Kasi</p>
+                <p class="section-title text-3xl font-bold kenya-green" id="speed">45 km/h</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Kasi ya sasa</p>
+            </div>
+
+            <!-- Capacity -->
+            <div class="modern-card modern-decoration p-6 text-center">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-feather="users" class="w-8 h-8 text-yellow-600"></i>
+                </div>
+                <p class="subtitle text-sm mb-2">Ujazo</p>
+                <p class="section-title text-3xl font-bold kenya-green" id="capacity">12/30</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Viti vilivyojazwa</p>
+            </div>
+        </div>
+
+        <!-- Notification Alert -->
+        <div id="notification-alert" class="hidden modern-card p-4 mb-6 border-l-4 border-blue-500 bg-blue-50">
+            <div class="flex items-center">
+                <i data-feather="bell" class="w-6 h-6 text-blue-600 mr-3"></i>
+                <div class="flex-1">
+                    <p class="section-title font-bold text-blue-900" id="notification-title">Arifa Mpya</p>
+                    <p class="swahili-text text-blue-700" id="notification-message"></p>
+                </div>
+                <button onclick="dismissNotification()" class="text-blue-600 hover:text-blue-800">
+                    <i data-feather="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col md:flex-row gap-4 mb-6">
+            <button class="modern-btn px-8 py-4 text-lg flex-1" onclick="shareLocation()">
+                <i data-feather="share-2" class="w-5 h-5 inline mr-2"></i>
+                Shiriki Eneo la Safari
+            </button>
+            <button class="modern-btn btn-secondary px-8 py-4 text-lg flex-1" onclick="window.location.href='safety.html'">
+                <i data-feather="shield" class="w-5 h-5 inline mr-2"></i>
+                Kituo cha Usalama
+            </button>
+            <button class="modern-btn px-8 py-4 text-lg flex-1" onclick="showTicket()">
+                <i data-feather="ticket" class="w-5 h-5 inline mr-2"></i>
+                Tiketi ya Kidijitali
+            </button>
+        </div>
+
+        <!-- Live Updates Log -->
+        <div class="modern-card p-6">
+            <h2 class="section-title text-xl font-bold mb-4">Bonyezo za Hivi Punde</h2>
+            <div id="updates-log" class="space-y-2 max-h-48 overflow-y-auto">
+                <!-- Updates will be added here dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- QR Ticket Modal -->
+    <div id="ticket-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="modern-card p-8 max-w-md w-full mx-4">
+            <div class="text-center">
+                <h2 class="section-title text-2xl font-bold mb-4">Tiketi Yako ya Kidijitali</h2>
+                <div id="qrcode" class="flex justify-center mb-4"></div>
+                <p class="swahili-text text-sm text-gray-600 mb-4">
+                    Tumia QR code hii kupanda matatu. Dereva atajichunguza.
+                </p>
+                <div class="space-y-2 mb-6">
+                    <p class="section-title font-bold" id="ticket-matatu">KBS 123A</p>
+                    <p class="swahili-text" id="ticket-route">Nairobi CBD - Kikuyu</p>
+                    <p class="swahili-text" id="ticket-seat">Kiti #12</p>
+                    <p class="swahili-text" id="ticket-date">Tarehe: 15 Jan 2024</p>
+                </div>
+                <button onclick="closeTicket()" class="modern-btn px-6 py-3">
+                    Funga
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="js/tracking.js"></script>
+    <script>
+        feather.replace();
+
+        // Initialize tracking
+        if (typeof TrackingSystem !== 'undefined') {
+            TrackingSystem.init();
+        }
+
+        // Update navbar
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('custom-navbar');
+            if (navbar) {
+                navbar.updateAuthState();
+            }
+        });
+    </script>
+</body>
+</html>

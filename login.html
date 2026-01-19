@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingia - MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-md mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="app-title text-5xl mb-4">INGIA</h1>
+                <p class="section-title text-xl">Karibu tena MatatuMate! 🚌</p>
+                <p class="swahili-text text-lg">Ingia akaunti yako na uendelee na safari</p>
+            </div>
+
+            <div class="modern-card p-8">
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block section-title text-lg font-bold mb-3">
+                            <i data-feather="mail" class="inline w-5 h-5 mr-2"></i>
+                            Barua Pepe au Nambari ya Simu
+                        </label>
+                        <input 
+                            type="text" 
+                            id="emailOrPhone" 
+                            class="modern-input w-full px-6 py-4 text-lg"
+                            placeholder="example@email.com au +254700123456"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block section-title text-lg font-bold mb-3">
+                            <i data-feather="lock" class="inline w-5 h-5 mr-2"></i>
+                            Nenosiri
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="modern-input w-full px-6 py-4 text-lg pr-12"
+                                placeholder="Ingiza nenosiri lako"
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                onclick="togglePassword()" 
+                                class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-800"
+                            >
+                                <i data-feather="eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 border-2 border-gray-300 rounded focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Nikumbuke</span>
+                        </label>
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-bold">
+                            Umesahau nenosiri?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="modern-btn w-full py-4 text-xl">
+                        Ingia Sasa! 🚀
+                    </button>
+                </form>
+
+                <div class="mt-8 text-center">
+                    <p class="subtitle text-lg">
+                        Huna akaunti? 
+                        <a href="./signup.html" class="text-blue-600 font-bold hover:underline">
+                            Jisajili hapa
+                        </a>
+                    </p>
+                </div>
+
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t-2 border-black"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="subtitle bg-white px-4 text-lg font-bold">AU</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                        <button class="modern-btn py-3 text-lg" style="background: linear-gradient(45deg, #1877f2, #42a5f5);">
+                            <i data-feather="facebook" class="inline w-5 h-5 mr-2"></i>
+                            Facebook
+                        </button>
+                        <button class="modern-btn py-3 text-lg" style="background: linear-gradient(45deg, #ea4335, #fbbc05);">
+                            <i data-feather="mail" class="inline w-5 h-5 mr-2"></i>
+                            Google
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script>
+        feather.replace();
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.setAttribute('data-feather', 'eye-off');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.setAttribute('data-feather', 'eye');
+            }
+            feather.replace();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailOrPhone = document.getElementById('emailOrPhone').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (!emailOrPhone || !password) {
+                alert('Tafadhali jaza sehemu zote!');
+                return;
+            }
+            
+            // Simulate login (in real app, this would be an API call)
+            const user = {
+                id: Date.now(),
+                name: emailOrPhone.includes('@') ? emailOrPhone.split('@')[0] : emailOrPhone,
+                email: emailOrPhone.includes('@') ? emailOrPhone : null,
+                phone: emailOrPhone.includes('@') ? null : emailOrPhone,
+                loginTime: new Date().toISOString()
+            };
+            
+            // Store user data
+            localStorage.setItem('matatumate_user', JSON.stringify(user));
+            
+            // Show success message
+            alert('Umeingia kwa mafanikio! Karibu tena! 🎉');
+            
+            // Redirect to home page
+            window.location.href = './index.html';
+        });
+
+        // Update navbar auth state
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('custom-navbar');
+            if (navbar) {
+                navbar.updateAuthState();
+            }
+        });
+    </script>
+</body>
+</html>

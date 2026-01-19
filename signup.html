@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jisajili - MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-lg mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="app-title text-5xl mb-4">JISAJILI</h1>
+                <p class="section-title text-xl">Jiunge na MatatuMate! 🚌</p>
+                <p class="swahili-text text-lg">Unda akaunti yako na uanze kusafiri kwa urahisi</p>
+            </div>
+
+            <div class="modern-card p-8">
+                <form id="signupForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block section-title text-lg font-bold mb-3">
+                                <i data-feather="user" class="inline w-5 h-5 mr-2"></i>
+                                Jina la Kwanza
+                            </label>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                class="modern-input w-full px-6 py-4 text-lg"
+                                placeholder="Jina lako la kwanza"
+                                required
+                            >
+                        </div>
+                        <div>
+                            <label class="block section-title text-lg font-bold mb-3">
+                                <i data-feather="user" class="inline w-5 h-5 mr-2"></i>
+                                Jina la Mwisho
+                            </label>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                class="modern-input w-full px-6 py-4 text-lg"
+                                placeholder="Jina lako la mwisho"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block section-title text-lg font-bold mb-3">
+                            <i data-feather="mail" class="inline w-5 h-5 mr-2"></i>
+                            Barua Pepe
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="modern-input w-full px-6 py-4 text-lg"
+                            placeholder="example@email.com"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block section-title text-lg font-bold mb-3">
+                            <i data-feather="phone" class="inline w-5 h-5 mr-2"></i>
+                            Nambari ya Simu
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            class="modern-input w-full px-6 py-4 text-lg"
+                            placeholder="+254700123456"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block section-title text-lg font-bold mb-3">
+                            <i data-feather="lock" class="inline w-5 h-5 mr-2"></i>
+                            Nenosiri
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="modern-input w-full px-6 py-4 text-lg pr-12"
+                                placeholder="Chagua nenosiri kivumilivu"
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                onclick="togglePassword('password')" 
+                                class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-800"
+                            >
+                                <i data-feather="eye" id="eyeIcon1"></i>
+                            </button>
+                        </div>
+                        <div class="mt-2">
+                            <div class="flex items-center space-x-2 text-sm">
+                                <div id="length-check" class="flex items-center">
+                                    <i data-feather="x" class="w-4 h-4 text-red-500 mr-1"></i>
+                                    <span class="subtitle">Angalau herufi 8</span>
+                                </div>
+                                <div id="number-check" class="flex items-center">
+                                    <i data-feather="x" class="w-4 h-4 text-red-500 mr-1"></i>
+                                    <span class="subtitle">Nambari</span>
+                                </div>
+                                <div id="letter-check" class="flex items-center">
+                                    <i data-feather="x" class="w-4 h-4 text-red-500 mr-1"></i>
+                                    <span class="subtitle">Herufi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block section-title text-lg font-bold mb-3">
+                            <i data-feather="lock" class="inline w-5 h-5 mr-2"></i>
+                            Thibitisha Nenosiri
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                class="modern-input w-full px-6 py-4 text-lg pr-12"
+                                placeholder="Rudia nenosiri lako"
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                onclick="togglePassword('confirmPassword')" 
+                                class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-800"
+                            >
+                                <i data-feather="eye" id="eyeIcon2"></i>
+                            </button>
+                        </div>
+                        <div id="password-match" class="mt-2 text-sm hidden">
+                            <i data-feather="check" class="w-4 h-4 text-green-500 inline mr-1"></i>
+                            <span class="subtitle text-green-600">Nenosiri zinafanana</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" id="terms" class="w-5 h-5 text-blue-600 border-2 border-gray-300 rounded focus:ring-blue-500 mt-1" required>
+                        <label for="terms" class="ml-3 text-sm text-gray-700">
+                            Nakubali 
+                            <a href="#" class="text-blue-600 font-bold hover:underline">Sheria na Masharti</a>
+                            na 
+                            <a href="#" class="text-blue-600 font-bold hover:underline">Sera ya Faragha</a>
+                        </label>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" id="newsletter" class="w-5 h-5 text-blue-600 border-2 border-gray-300 rounded focus:ring-blue-500 mt-1">
+                        <label for="newsletter" class="ml-3 text-sm text-gray-700">
+                            Nataka kupokea matangazo na habari za MatatuMate
+                        </label>
+                    </div>
+
+                    <button type="submit" class="modern-btn w-full py-4 text-xl">
+                        Jisajili Sasa! 🎉
+                    </button>
+                </form>
+
+                <div class="mt-8 text-center">
+                    <p class="subtitle text-lg">
+                        Una akaunti? 
+                        <a href="./login.html" class="text-blue-600 font-bold hover:underline">
+                            Ingia hapa
+                        </a>
+                    </p>
+                </div>
+
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t-2 border-black"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="subtitle bg-white px-4 text-lg font-bold">AU</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                        <button class="modern-btn py-3 text-lg" style="background: linear-gradient(45deg, #1877f2, #42a5f5);">
+                            <i data-feather="facebook" class="inline w-5 h-5 mr-2"></i>
+                            Facebook
+                        </button>
+                        <button class="modern-btn py-3 text-lg" style="background: linear-gradient(45deg, #ea4335, #fbbc05);">
+                            <i data-feather="mail" class="inline w-5 h-5 mr-2"></i>
+                            Google
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script>
+        feather.replace();
+
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const eyeIcon = document.getElementById(fieldId === 'password' ? 'eyeIcon1' : 'eyeIcon2');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.setAttribute('data-feather', 'eye-off');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.setAttribute('data-feather', 'eye');
+            }
+            feather.replace();
+        }
+
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const lengthCheck = document.getElementById('length-check');
+            const numberCheck = document.getElementById('number-check');
+            const letterCheck = document.getElementById('letter-check');
+            
+            // Length check
+            if (password.length >= 8) {
+                lengthCheck.innerHTML = '<i data-feather="check" class="w-4 h-4 text-green-500 mr-1"></i><span class="street-text text-green-600">Angalau herufi 8</span>';
+            } else {
+                lengthCheck.innerHTML = '<i data-feather="x" class="w-4 h-4 text-red-500 mr-1"></i><span class="street-text">Angalau herufi 8</span>';
+            }
+            
+            // Number check
+            if (/\d/.test(password)) {
+                numberCheck.innerHTML = '<i data-feather="check" class="w-4 h-4 text-green-500 mr-1"></i><span class="street-text text-green-600">Nambari</span>';
+            } else {
+                numberCheck.innerHTML = '<i data-feather="x" class="w-4 h-4 text-red-500 mr-1"></i><span class="street-text">Nambari</span>';
+            }
+            
+            // Letter check
+            if (/[a-zA-Z]/.test(password)) {
+                letterCheck.innerHTML = '<i data-feather="check" class="w-4 h-4 text-green-500 mr-1"></i><span class="street-text text-green-600">Herufi</span>';
+            } else {
+                letterCheck.innerHTML = '<i data-feather="x" class="w-4 h-4 text-red-500 mr-1"></i><span class="street-text">Herufi</span>';
+            }
+            
+            feather.replace();
+        });
+
+        // Password match checker
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const matchDiv = document.getElementById('password-match');
+            
+            if (confirmPassword && password === confirmPassword) {
+                matchDiv.classList.remove('hidden');
+                matchDiv.innerHTML = '<i data-feather="check" class="w-4 h-4 text-green-500 inline mr-1"></i><span class="street-text text-green-600">Nenosiri zinafanana</span>';
+            } else {
+                matchDiv.classList.add('hidden');
+            }
+            
+            feather.replace();
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            // Validation
+            if (!firstName || !lastName || !email || !phone || !password || !confirmPassword) {
+                alert('Tafadhali jaza sehemu zote!');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Nenosiri hazifanani!');
+                return;
+            }
+            
+            if (password.length < 8) {
+                alert('Nenosiri lazima liwe na angalau herufi 8!');
+                return;
+            }
+            
+            if (!terms) {
+                alert('Tafadhali kubali sheria na masharti!');
+                return;
+            }
+            
+            // Create user object
+            const user = {
+                id: Date.now(),
+                name: `${firstName} ${lastName}`,
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                phone: phone,
+                signupTime: new Date().toISOString()
+            };
+            
+            // Store user data
+            localStorage.setItem('matatumate_user', JSON.stringify(user));
+            
+            // Show success message
+            alert('Akaunti yako imeundwa kwa mafanikio! Karibu MatatuMate! 🎉');
+            
+            // Redirect to home page
+            window.location.href = './index.html';
+        });
+
+        // Update navbar auth state
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('custom-navbar');
+            if (navbar) {
+                navbar.updateAuthState();
+            }
+        });
+    </script>
+</body>
+</html>

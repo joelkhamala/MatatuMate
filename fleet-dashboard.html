@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashibodi ya Matatu - MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="app-title text-4xl mb-2">DASHIBODI YA FLETI</h1>
+            <p class="subtitle text-lg">Usimamizi wa Matatu Zote</p>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="modern-card modern-decoration p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i data-feather="truck" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <span class="text-green-600 font-bold text-lg">+12%</span>
+                </div>
+                <p class="subtitle text-sm mb-1">Matatu Zote</p>
+                <p class="section-title text-2xl font-bold" id="total-fleet">48</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Zinazofanya kazi</p>
+            </div>
+
+            <div class="modern-card modern-decoration p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i data-feather="dollar-sign" class="w-6 h-6 text-green-600"></i>
+                    </div>
+                    <span class="text-green-600 font-bold text-lg">+8%</span>
+                </div>
+                <p class="subtitle text-sm mb-1">Mapato ya Leo</p>
+                <p class="section-title text-2xl font-bold" id="daily-revenue">KSh 342,800</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Kutoka 1,247 safari</p>
+            </div>
+
+            <div class="modern-card modern-decoration p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i data-feather="users" class="w-6 h-6 text-purple-600"></i>
+                    </div>
+                    <span class="text-green-600 font-bold text-lg">+15%</span>
+                </div>
+                <p class="subtitle text-sm mb-1">Abiria wa Leo</p>
+                <p class="section-title text-2xl font-bold" id="daily-passengers">2,847</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Wameendesha</p>
+            </div>
+
+            <div class="modern-card modern-decoration p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <i data-feather="activity" class="w-6 h-6 text-yellow-600"></i>
+                    </div>
+                    <span class="text-green-600 font-bold text-lg">94%</span>
+                </div>
+                <p class="subtitle text-sm mb-1">Uwezo wa Matumizi</p>
+                <p class="section-title text-2xl font-bold" id="utilization">94.2%</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Wastani wa majibu</p>
+            </div>
+        </div>
+
+        <!-- Live Fleet Map -->
+        <div class="modern-card p-6 mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="section-title text-2xl font-bold">Ramani ya Matatu za Live</h2>
+                <div class="flex gap-2">
+                    <button onclick="refreshFleet()" class="modern-btn px-4 py-2 text-sm">
+                        <i data-feather="refresh-cw" class="w-4 h-4 inline mr-1"></i>
+                        Orodha Upya
+                    </button>
+                    <select class="modern-input px-4 py-2 text-sm" id="status-filter">
+                        <option value="all">Zote</option>
+                        <option value="active">Zinazofanya Kazi</option>
+                        <option value="idle">Zisizoendelea</option>
+                        <option value="maintenance">Matengenezo</option>
+                    </select>
+                </div>
+            </div>
+            <div id="fleet-map" class="bg-gray-100 rounded-lg h-96 relative overflow-hidden">
+                <canvas id="fleet-canvas" class="w-full h-full"></canvas>
+                
+                <!-- Legend -->
+                <div class="absolute bottom-4 left-4 bg-white rounded-lg p-3 shadow-lg">
+                    <p class="section-title text-sm font-bold mb-2">Ishara</p>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                            <span class="swahili-text">Zinazofanya Kazi</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-yellow-500 rounded-full mr-2"></div>
+                            <span class="swahili-text">Zisizoendelea</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-red-500 rounded-full mr-2"></div>
+                            <span class="swahili-text">Matengenezo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue & Performance Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Revenue Chart -->
+            <div class="modern-card p-6">
+                <h2 class="section-title text-xl font-bold mb-4">Mapato (Wiki 7 za Mwisho)</h2>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="revenue-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Route Performance -->
+            <div class="modern-card p-6">
+                <h2 class="section-title text-xl font-bold mb-4">Utendaji wa Njia</h2>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="route-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle List -->
+        <div class="modern-card p-6 mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="section-title text-2xl font-bold">Orodha ya Matatu</h2>
+                <button onclick="addVehicle()" class="modern-btn px-4 py-2">
+                    <i data-feather="plus" class="w-4 h-4 inline mr-1"></i>
+                    Ongeza Matatu
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-gray-200">
+                            <th class="text-left py-3 px-4 section-title">Nambari</th>
+                            <th class="text-left py-3 px-4 section-title">Dereva</th>
+                            <th class="text-left py-3 px-4 section-title">Njia</th>
+                            <th class="text-left py-3 px-4 section-title">Hali</th>
+                            <th class="text-left py-3 px-4 section-title">Ujazo</th>
+                            <th class="text-left py-3 px-4 section-title">Mapato</th>
+                            <th class="text-left py-3 px-4 section-title">Vitendo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehicles-table">
+                        <!-- Vehicle rows will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Maintenance Alerts -->
+        <div class="modern-card p-6 mb-8">
+            <h2 class="section-title text-2xl font-bold mb-4 flex items-center">
+                <i data-feather="alert-triangle" class="w-6 h-6 text-yellow-600 mr-2"></i>
+                Matengenezo ya Lazima
+            </h2>
+            <div id="maintenance-alerts" class="space-y-3">
+                <!-- Maintenance alerts will be populated by JS -->
+            </div>
+        </div>
+
+        <!-- Peak Hours Analysis -->
+        <div class="modern-card p-6">
+            <h2 class="section-title text-2xl font-bold mb-4">Uchambuzi wa Masaa ya Peak</h2>
+            <div style="height: 300px; position: relative;">
+                <canvas id="peak-hours-chart"></canvas>
+            </div>
+            <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="text-center p-4 bg-blue-50 rounded-lg">
+                    <p class="section-title font-bold text-blue-600">7-9 AM</p>
+                    <p class="swahili-text text-sm">Masaa ya Peak</p>
+                    <p class="section-title text-lg">1,247</p>
+                    <p class="swahili-text text-xs">Abiria</p>
+                </div>
+                <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <p class="section-title font-bold text-green-600">12-2 PM</p>
+                    <p class="swahili-text text-sm">Vipindi vya Juu</p>
+                    <p class="section-title text-lg">856</p>
+                    <p class="swahili-text text-xs">Abiria</p>
+                </div>
+                <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                    <p class="section-title font-bold text-yellow-600">5-7 PM</p>
+                    <p class="swahili-text text-sm">Masaa ya Peak</p>
+                    <p class="section-title text-lg">1,892</p>
+                    <p class="swahili-text text-xs">Abiria</p>
+                </div>
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <p class="section-title font-bold text-gray-600">Laini</p>
+                    <p class="swahili-text text-sm">Wakati Mwingine</p>
+                    <p class="section-title text-lg">423</p>
+                    <p class="swahili-text text-xs">Abiria</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="js/fleet-dashboard.js"></script>
+    <script>
+        feather.replace();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('custom-navbar');
+            if (navbar) {
+                navbar.updateAuthState();
+            }
+            
+            if (typeof FleetDashboard !== 'undefined') {
+                window.fleetDashboard = new FleetDashboard();
+                window.fleetDashboard.init();
+            }
+        });
+    </script>
+</body>
+</html>

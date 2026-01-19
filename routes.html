@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Njia Maarufu - MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="text-center mb-12 modern-decoration">
+            <h1 class="app-title text-5xl mb-4">NJIA MAARUFU</h1>
+            <p class="section-title text-2xl mb-2">Njia za Matatu Kenya 🇰🇪</p>
+            <p class="swahili-text text-xl">Chagua njia yako na uendelee na safari salama</p>
+        </div>
+
+        <!-- Popular Routes Section -->
+        <div class="mb-12">
+            <h2 class="section-title text-3xl font-bold mb-8 text-center">Njia za Nairobi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Route Card 1 -->
+                <div class="modern-card modern-decoration">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="section-title text-xl font-bold kenya-red">Nairobi CBD - Kikuyu</h3>
+                            <span class="kenya-green bg-green-100 px-3 py-1 rounded-full text-sm font-bold">Popular</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kutoka: Nairobi CBD</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kwenda: Kikuyu Town</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Muda: 45-60 dakika</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="dollar-sign" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Bei: KSh 120-150</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="swahili-text text-sm text-gray-600">
+                                Njia hii inatumika sana na ina matatu nyingi. 
+                                Kuna huduma ya kila dakika 5-10.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 2 -->
+                <div class="modern-card modern-decoration">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="section-title text-xl font-bold kenya-red">Westlands - Thika</h3>
+                            <span class="kenya-green bg-green-100 px-3 py-1 rounded-full text-sm font-bold">Fast</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kutoka: Westlands</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kwenda: Thika Town</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Muda: 30-45 dakika</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="dollar-sign" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Bei: KSh 180-220</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="swahili-text text-sm text-gray-600">
+                                Njia ya haraka kupitia Thika Superhighway. 
+                                Matatu za kisasa na huduma nzuri.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 3 -->
+                <div class="modern-card modern-decoration">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="section-title text-xl font-bold kenya-red">Eastleigh - Rongai</h3>
+                            <span class="kenya-green bg-green-100 px-3 py-1 rounded-full text-sm font-bold">Budget</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kutoka: Eastleigh</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kwenda: Rongai</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Muda: 60-75 dakika</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="dollar-sign" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Bei: KSh 80-120</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="swahili-text text-sm text-gray-600">
+                                Njia ya bei nafuu kwa wale wanaotaka kusafiri kwa gharama nafuu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 4 -->
+                <div class="modern-card modern-decoration">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="section-title text-xl font-bold kenya-red">Nairobi - Machakos</h3>
+                            <span class="kenya-green bg-green-100 px-3 py-1 rounded-full text-sm font-bold">Long Distance</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kutoka: Nairobi CBD</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kwenda: Machakos Town</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Muda: 90-120 dakika</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="dollar-sign" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Bei: KSh 250-300</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="swahili-text text-sm text-gray-600">
+                                Njia ya masafa marefu kwa safari za muda mrefu. 
+                                Matatu za aina nzuri na viti vya starehe.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 5 -->
+                <div class="modern-card modern-decoration">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="section-title text-xl font-bold kenya-red">Kangemi - Kasarani</h3>
+                            <span class="kenya-green bg-green-100 px-3 py-1 rounded-full text-sm font-bold">Frequent</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kutoka: Kangemi</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kwenda: Kasarani</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Muda: 35-50 dakika</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="dollar-sign" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Bei: KSh 100-130</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="swahili-text text-sm text-gray-600">
+                                Njia ya mara kwa mara kati ya maeneo ya makazi. 
+                                Huduma ya kila dakika 3-5.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 6 -->
+                <div class="modern-card modern-decoration">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="section-title text-xl font-bold kenya-red">Nairobi - Kiambu</h3>
+                            <span class="kenya-green bg-green-100 px-3 py-1 rounded-full text-sm font-bold">Express</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kutoka: Nairobi CBD</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Kwenda: Kiambu Town</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Muda: 25-35 dakika</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i data-feather="dollar-sign" class="w-4 h-4 mr-2"></i>
+                                <span class="swahili-text">Bei: KSh 150-180</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="swahili-text text-sm text-gray-600">
+                                Njia ya express kupitia Waiyaki Way. 
+                                Matatu za haraka na huduma bora.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Route Search Section -->
+        <div class="modern-card p-8 mb-12">
+            <h2 class="section-title text-3xl font-bold mb-6 text-center">Tafuta Njia Yako</h2>
+            <div class="max-w-2xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                    <div class="flex-1 w-full">
+                        <label class="block section-title text-lg font-bold mb-3">Kutoka</label>
+                        <select class="modern-input w-full px-6 py-4 text-lg">
+                            <option>Chagua mahali pa kuanzia</option>
+                            <option>Nairobi CBD</option>
+                            <option>Westlands</option>
+                            <option>Eastleigh</option>
+                            <option>Kangemi</option>
+                            <option>Kasarani</option>
+                            <option>Kikuyu</option>
+                            <option>Thika</option>
+                            <option>Machakos</option>
+                            <option>Kiambu</option>
+                            <option>Rongai</option>
+                        </select>
+                    </div>
+                    <div class="flex-1 w-full">
+                        <label class="block section-title text-lg font-bold mb-3">Kwenda</label>
+                        <select class="modern-input w-full px-6 py-4 text-lg">
+                            <option>Chagua mahali pa kuelekea</option>
+                            <option>Nairobi CBD</option>
+                            <option>Westlands</option>
+                            <option>Eastleigh</option>
+                            <option>Kangemi</option>
+                            <option>Kasarani</option>
+                            <option>Kikuyu</option>
+                            <option>Thika</option>
+                            <option>Machakos</option>
+                            <option>Kiambu</option>
+                            <option>Rongai</option>
+                        </select>
+                    </div>
+                    <button class="modern-btn px-8 py-4 text-xl mt-6 md:mt-0">
+                        Tafuta Njia 🔍
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="modern-card p-8">
+            <h2 class="section-title text-3xl font-bold mb-6 text-center">Vidokezo vya Kusafiri</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="clock" class="w-8 h-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="section-title text-lg font-bold mb-2">Wakati wa Kusafiri</h3>
+                    <p class="swahili-text text-sm text-gray-600">
+                        Epuka masaa ya rush hour (7-9 AM na 5-7 PM) 
+                        ili uepuke msongamano wa magari.
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="shield" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="section-title text-lg font-bold mb-2">Usalama</h3>
+                    <p class="swahili-text text-sm text-gray-600">
+                        Chagua matatu za kampuni za kujulikana 
+                        na zina leseni za usafiri.
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="dollar-sign" class="w-8 h-8 text-yellow-600"></i>
+                    </div>
+                    <h3 class="section-title text-lg font-bold mb-2">Bei</h3>
+                    <p class="swahili-text text-sm text-gray-600">
+                        Bei za matatu zinaweza kubadilika kulingana 
+                        na wakati na hali ya hewa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script>
+        feather.replace();
+
+        // Update navbar auth state
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('custom-navbar');
+            if (navbar) {
+                navbar.updateAuthState();
+            }
+        });
+    </script>
+</body>
+</html>

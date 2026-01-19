@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uchambuzi wa Data - MatatuMate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="app-title text-4xl mb-2">UCHAMBUZI WA DATA</h1>
+            <p class="subtitle text-lg">Taarifa za Kisayansi za Usafiri</p>
+        </div>
+
+        <!-- Key Insights -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="modern-card modern-decoration p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i data-feather="trending-up" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <span class="text-green-600 font-bold text-lg">+24%</span>
+                </div>
+                <p class="subtitle text-sm mb-1">Kuongezeka kwa Wateja</p>
+                <p class="section-title text-2xl font-bold">Miezi 3</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Kuangalia mwaka huu</p>
+            </div>
+
+            <div class="modern-card modern-decoration p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i data-feather="users" class="w-6 h-6 text-green-600"></i>
+                    </div>
+                    <span class="text-blue-600 font-bold text-lg">87%</span>
+                </div>
+                <p class="subtitle text-sm mb-1">Wateja Wanaorudi</p>
+                <p class="section-title text-2xl font-bold">Rudi Tenna</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Wateja wa mara kwa mara</p>
+            </div>
+
+            <div class="modern-card modern-decoration p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i data-feather="star" class="w-6 h-6 text-purple-600"></i>
+                    </div>
+                    <span class="text-yellow-600 font-bold text-lg">4.7/5</span>
+                </div>
+                <p class="subtitle text-sm mb-1">Makadirio ya Wateja</p>
+                <p class="section-title text-2xl font-bold">Mabadiliko</p>
+                <p class="swahili-text text-xs text-gray-500 mt-1">Kutoka maoni 5,247</p>
+            </div>
+        </div>
+
+        <!-- Traffic Patterns -->
+        <div class="modern-card p-6 mb-8">
+            <h2 class="section-title text-2xl font-bold mb-4">Mifumo ya Msongamano</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div style="height: 300px; position: relative;">
+                    <canvas id="traffic-heatmap"></canvas>
+                </div>
+                <div>
+                    <h3 class="section-title text-lg font-bold mb-4">Sehemu za Msongamano za Juu</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                            <div>
+                                <p class="section-title font-bold">Nairobi CBD - Kikuyu</p>
+                                <p class="swahili-text text-sm text-gray-600">1,247 safari/siku</p>
+                            </div>
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">High</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                            <div>
+                                <p class="section-title font-bold">Westlands - Thika</p>
+                                <p class="swahili-text text-sm text-gray-600">856 safari/siku</p>
+                            </div>
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-bold">Med</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                            <div>
+                                <p class="section-title font-bold">Kangemi - Kasarani</p>
+                                <p class="swahili-text text-sm text-gray-600">623 safari/siku</p>
+                            </div>
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">Low</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passenger Flow Analysis -->
+        <div class="modern-card p-6 mb-8">
+            <h2 class="section-title text-2xl font-bold mb-4">Uchambuzi wa Mvutano wa Abiria</h2>
+            <div style="height: 300px; position: relative;">
+                <canvas id="passenger-flow-chart"></canvas>
+            </div>
+            <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="text-center p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg">
+                    <p class="section-title font-bold text-blue-600 text-2xl">42%</p>
+                    <p class="swahili-text text-sm">Huduma za Asubuhi</p>
+                    <p class="swahili-text text-xs text-gray-600">6 AM - 12 PM</p>
+                </div>
+                <div class="text-center p-4 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg">
+                    <p class="section-title font-bold text-yellow-600 text-2xl">18%</p>
+                    <p class="swahili-text text-sm">Mchana</p>
+                    <p class="swahili-text text-xs text-gray-600">12 PM - 5 PM</p>
+                </div>
+                <div class="text-center p-4 bg-gradient-to-br from-red-50 to-red-100 rounded-lg">
+                    <p class="section-title font-bold text-red-600 text-2xl">35%</p>
+                    <p class="swahili-text text-sm">Jioni</p>
+                    <p class="swahili-text text-xs text-gray-600">5 PM - 9 PM</p>
+                </div>
+                <div class="text-center p-4 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg">
+                    <p class="section-title font-bold text-gray-600 text-2xl">5%</p>
+                    <p class="swahili-text text-sm">Usiku</p>
+                    <p class="swahili-text text-xs text-gray-600">9 PM - 6 AM</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Route Optimization Suggestions -->
+        <div class="modern-card p-6 mb-8">
+            <h2 class="section-title text-2xl font-bold mb-4 flex items-center">
+                <i data-feather="target" class="w-6 h-6 text-blue-600 mr-2"></i>
+                Mapendekezo ya Uboreshaji wa Njia
+            </h2>
+            <div class="space-y-4">
+                <div class="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                    <i data-feather="arrow-right" class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1"></i>
+                    <div class="flex-1">
+                        <p class="section-title font-bold mb-1">Ongeza Matatu kwenye Njia ya CBD - Kikuyu</p>
+                        <p class="swahili-text text-sm text-gray-700 mb-2">
+                            Njia hii ina msongamano wa juu wakati wa masaa ya peak. Kwa kuongeza matatu 2 zaidi, 
+                            utaongeza mapato kwa KSh 45,000/siku.
+                        </p>
+                        <div class="flex items-center space-x-4 text-xs">
+                            <span class="swahili-text text-green-600 font-bold">+24% Mapato</span>
+                            <span class="swahili-text text-blue-600 font-bold">-15% Muda wa Kusubiri</span>
+                        </div>
+                    </div>
+                    <button onclick="implementSuggestion('add-vehicles')" class="modern-btn px-4 py-2 text-sm">
+                        Tekeleza
+                    </button>
+                </div>
+
+                <div class="flex items-start space-x-4 p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                    <i data-feather="clock" class="w-6 h-6 text-green-600 flex-shrink-0 mt-1"></i>
+                    <div class="flex-1">
+                        <p class="section-title font-bold mb-1">Rekebisha Ratiba kwa Njia ya Kangemi - Kasarani</p>
+                        <p class="swahili-text text-sm text-gray-700 mb-2">
+                            Matatu zinaweza kuongeza safari kwenye masaa ya peak (7-9 AM) na kupunguza safari 
+                            wakati wa mchana.
+                        </p>
+                        <div class="flex items-center space-x-4 text-xs">
+                            <span class="swahili-text text-green-600 font-bold">+12% Ufanisi</span>
+                            <span class="swahili-text text-blue-600 font-bold">-8% Gharama za Mafuta</span>
+                        </div>
+                    </div>
+                    <button onclick="implementSuggestion('adjust-schedule')" class="modern-btn px-4 py-2 text-sm">
+                        Tekeleza
+                    </button>
+                </div>
+
+                <div class="flex items-start space-x-4 p-4 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+                    <i data-feather="map" class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1"></i>
+                    <div class="flex-1">
+                        <p class="section-title font-bold mb-1">Anzisha Njia Mpya: Nairobi - Ngong</p>
+                        <p class="swahili-text text-sm text-gray-700 mb-2">
+                            Kuna mahitaji makubwa ya usafiri kati ya Nairobi na Ngong. Njia mpya inaweza 
+                            kusaidia abiria 500+/siku na kuingiza mapato ya KSh 75,000/siku.
+                        </p>
+                        <div class="flex items-center space-x-4 text-xs">
+                            <span class="swahili-text text-green-600 font-bold">+500 Abiria/Daily</span>
+                            <span class="swahili-text text-blue-600 font-bold">KSh 75k Mapato/Siku</span>
+                        </div>
+                    </div>
+                    <button onclick="implementSuggestion('new-route')" class="modern-btn px-4 py-2 text-sm">
+                        Tekeleza
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demand Forecasting -->
+        <div class="modern-card p-6 mb-8">
+            <h2 class="section-title text-2xl font-bold mb-4">Utabiri wa Mahitaji</h2>
+            <div style="height: 300px; position: relative;">
+                <canvas id="demand-forecast-chart"></canvas>
+            </div>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="text-center p-4 bg-blue-50 rounded-lg">
+                    <p class="swahili-text text-sm font-bold text-blue-600 mb-1">Wiki Ijayo</p>
+                    <p class="section-title text-xl">+8%</p>
+                    <p class="swahili-text text-xs text-gray-600">Inatarajiwa kuongezeka</p>
+                </div>
+                <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <p class="swahili-text text-sm font-bold text-green-600 mb-1">Mwezi Ujao</p>
+                    <p class="section-title text-xl">+15%</p>
+                    <p class="swahili-text text-xs text-gray-600">Mahitaji yatarajia kuongezeka</p>
+                </div>
+                <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                    <p class="swahili-text text-sm font-bold text-yellow-600 mb-1">Msimu wa Kipindi</p>
+                    <p class="section-title text-xl">Dec-Jan</p>
+                    <p class="swahili-text text-xs text-gray-600">Kipindi cha juu zaidi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Intelligence -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- User Demographics -->
+            <div class="modern-card p-6">
+                <h2 class="section-title text-xl font-bold mb-4">Demografia ya Wateja</h2>
+                <div style="height: 250px; position: relative;">
+                    <canvas id="demographics-chart"></canvas>
+                </div>
+                <div class="mt-4 space-y-2">
+                    <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                        <span class="swahili-text">Vijana (18-30)</span>
+                        <span class="section-title font-bold text-blue-600">45%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                        <span class="swahili-text">Watu wa Kati (31-50)</span>
+                        <span class="section-title font-bold text-green-600">38%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                        <span class="swahili-text">Wazee (50+)</span>
+                        <span class="section-title font-bold text-purple-600">17%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Trends -->
+            <div class="modern-card p-6">
+                <h2 class="section-title text-xl font-bold mb-4">Mienendo ya Mapato</h2>
+                <div style="height: 250px; position: relative;">
+                    <canvas id="revenue-trend-chart"></canvas>
+                </div>
+                <div class="mt-4 grid grid-cols-3 gap-2">
+                    <div class="text-center p-2 bg-green-50 rounded">
+                        <p class="swahili-text text-xs text-gray-600">Leo</p>
+                        <p class="section-title font-bold text-green-600">KSh 342k</p>
+                    </div>
+                    <div class="text-center p-2 bg-blue-50 rounded">
+                        <p class="swahili-text text-xs text-gray-600">Wiki</p>
+                        <p class="section-title font-bold text-blue-600">KSh 2.1M</p>
+                    </div>
+                    <div class="text-center p-2 bg-purple-50 rounded">
+                        <p class="swahili-text text-xs text-gray-600">Mwezi</p>
+                        <p class="section-title font-bold text-purple-600">KSh 9.8M</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="modern-card p-6">
+            <h2 class="section-title text-xl font-bold mb-4">Hamisha Data</h2>
+            <div class="flex flex-wrap gap-4">
+                <button onclick="exportData('pdf')" class="modern-btn px-6 py-3">
+                    <i data-feather="file-text" class="w-4 h-4 inline mr-2"></i>
+                    Hamisha PDF
+                </button>
+                <button onclick="exportData('excel')" class="modern-btn btn-secondary px-6 py-3">
+                    <i data-feather="file" class="w-4 h-4 inline mr-2"></i>
+                    Hamisha Excel
+                </button>
+                <button onclick="exportData('csv')" class="modern-btn px-6 py-3">
+                    <i data-feather="download" class="w-4 h-4 inline mr-2"></i>
+                    Hamisha CSV
+                </button>
+                <button onclick="scheduleReport()" class="modern-btn px-6 py-3">
+                    <i data-feather="calendar" class="w-4 h-4 inline mr-2"></i>
+                    Panga Ripoti ya Kawaida
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="js/analytics.js"></script>
+    <script>
+        feather.replace();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('custom-navbar');
+            if (navbar) {
+                navbar.updateAuthState();
+            }
+            
+            if (typeof AnalyticsDashboard !== 'undefined') {
+                window.analytics = new AnalyticsDashboard();
+                window.analytics.init();
+            }
+        });
+
+        function implementSuggestion(type) {
+            alert(`Mapendekezo ya ${type} yataanzishwa. Tutakuhusu habari mapema.`);
+        }
+
+        function exportData(format) {
+            alert(`Data itahamishwa kwa ${format.toUpperCase()}. Faili itapakuliwa hivi karibuni.`);
+        }
+
+        function scheduleReport() {
+            alert('Ripoti ya kawaida itaanzishwa. Utapokea ripoti kila Jumanne kwenye barua pepe yako.');
+        }
+    </script>
+</body>
+</html>
